@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fashion Classifier | AI-Powered Clothing Recognition</title>
+    <meta name="description" content="Upload any clothing image and let our AI classify it into 10 fashion categories using machine learning.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="background-effects">
+        <div class="gradient-orb orb-1"></div>
+        <div class="gradient-orb orb-2"></div>
+        <div class="gradient-orb orb-3"></div>
+    </div>
+
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="logo">
+                <span class="logo-icon">👗</span>
+                <span class="logo-text">Fashion<span class="highlight">AI</span></span>
+            </div>
+            <p class="tagline">AI-Powered Clothing Recognition</p>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Upload Section -->
+            <section class="upload-section glass-card">
+                <h2 class="section-title">
+                    <span class="icon">📸</span>
+                    Upload Your Image
+                </h2>
+                
+                <div class="upload-area" id="uploadArea">
+                    <input type="file" id="imageInput" accept="image/*" hidden>
+                    <div class="upload-content">
+                        <div class="upload-icon">
+                            <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                                <polyline points="17,8 12,3 7,8"/>
+                                <line x1="12" y1="3" x2="12" y2="15"/>
+                            </svg>
+                        </div>
+                        <p class="upload-text">Drag & drop your image here</p>
+                        <p class="upload-subtext">or click to browse</p>
+                        <p class="upload-formats">Supports: PNG, JPG, JPEG, GIF, WEBP</p>
+                    </div>
+                </div>
+
+                <!-- Image Preview -->
+                <div class="preview-container" id="previewContainer">
+                    <img id="previewImage" alt="Preview">
+                    <button class="remove-btn" id="removeBtn" title="Remove image">×</button>
+                </div>
+
+                <!-- Model Selection -->
+                <div class="model-selection">
+                    <label for="modelSelect" class="select-label">Choose Model:</label>
+                    <div class="select-wrapper">
+                        <select id="modelSelect">
+                            <option value="xgboost">XGBoost (Fast)</option>
+                            <option value="lightgbm">LightGBM (Balanced)</option>
+                        </select>
+                        <span class="select-arrow">▼</span>
+                    </div>
+                </div>
+
+                <!-- Classify Button -->
+                <button class="classify-btn" id="classifyBtn" disabled>
+                    <span class="btn-text">Classify Image</span>
+                    <span class="btn-loader" hidden></span>
+                </button>
+            </section>
+
+            <!-- Results Section -->
+            <section class="results-section glass-card" id="resultsSection">
+                <h2 class="section-title">
+                    <span class="icon">🎯</span>
+                    Classification Result
+                </h2>
+
+                <!-- Main Result -->
+                <div class="main-result" id="mainResult">
+                    <div class="result-icon" id="resultIcon">👕</div>
+                    <div class="result-class" id="resultClass">T-shirt/top</div>
+                    <div class="confidence-bar">
+                        <div class="confidence-fill" id="confidenceFill"></div>
+                    </div>
+                    <div class="confidence-text" id="confidenceText">95.5% confidence</div>
+                    <div class="model-badge" id="modelBadge">XGBoost</div>
+                </div>
+
+                <!-- All Probabilities -->
+                <div class="probabilities-section" id="probabilitiesSection">
+                    <h3 class="prob-title">All Categories</h3>
+                    <div class="prob-grid" id="probGrid">
+                        <!-- Populated by JavaScript -->
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Categories Reference -->
+        <section class="categories-section glass-card">
+            <h2 class="section-title">
+                <span class="icon">🏷️</span>
+                Fashion Categories
+            </h2>
+            <div class="categories-grid">
+                <div class="category-item"><span class="cat-icon">👕</span><span>T-shirt/top</span></div>
+                <div class="category-item"><span class="cat-icon">👖</span><span>Trouser</span></div>
+                <div class="category-item"><span class="cat-icon">🧥</span><span>Pullover</span></div>
+                <div class="category-item"><span class="cat-icon">👗</span><span>Dress</span></div>
+                <div class="category-item"><span class="cat-icon">🧥</span><span>Coat</span></div>
+                <div class="category-item"><span class="cat-icon">🩴</span><span>Sandal</span></div>
+                <div class="category-item"><span class="cat-icon">👔</span><span>Shirt</span></div>
+                <div class="category-item"><span class="cat-icon">👟</span><span>Sneaker</span></div>
+                <div class="category-item"><span class="cat-icon">👜</span><span>Bag</span></div>
+                <div class="category-item"><span class="cat-icon">👢</span><span>Ankle boot</span></div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>Powered by Machine Learning • Fashion-MNIST Dataset</p>
+        </footer>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
